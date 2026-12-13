@@ -1,7 +1,7 @@
 replicaCount: 2
 image:
   repository: "703697786238.dkr.ecr.us-east-1.amazonaws.com/alexeyzy-lesson-8-9-ecr"
-  tag: "841e375-1-20261213001039"
+  tag: "756d39b-2-20261213002733"
   pullPolicy: IfNotPresent
 service:
   type: LoadBalancer
