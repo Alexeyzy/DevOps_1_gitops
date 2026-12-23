@@ -5,8 +5,6 @@ metadata:
 spec:
   {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.replicaCount }}
-  {{- else if .Release.IsInstall }}
-  replicas: {{ .Values.autoscaling.minReplicas }}
   {{- end }}
   selector:
     matchLabels:
@@ -34,6 +32,11 @@ spec:
           ports:
             - name: http
               containerPort: {{ .Values.service.targetPort }}
+          env:
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-config
